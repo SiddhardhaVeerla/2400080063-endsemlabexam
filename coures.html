@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Credits & Codes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1>Courses</h1>
+        <a href="index.html" class="sidebar-btn">Courses Available</a>
+        <a href="coures.html" class="sidebar-btn">Course Credits & Codes</a>
+    </div>
+    <div class="content">
+        <h2>Course Credits and Codes</h2>
+        <table class="course-table" id="credits-table">
+            <thead>
+                <tr>
+                    <th>Course Name</th>
+                    <th>Course Code</th>
+                    <th>Credits</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Course data will be inserted here by script -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const courseData = [
+                { name: "p and s", code: "24cs2101r", credits: 5 },
+                { name: "dsv", code: "24mt2019", credits: 4 },
+                { name: "fedf", code: "24sdcs01e", credits: 4 },
+                { name: "etdp", code: "24cs2203", credits: 3 },
+                { name: "sil", code: "24dt01f", credits: 1 }
+            ];
+
+            // Sort by credits descending
+            courseData.sort((a, b) => b.credits - a.credits);
+
+            const tableBody = document.querySelector('#credits-table tbody');
+            courseData.forEach(course => {
+                const row = tableBody.insertRow();
+                row.innerHTML = `
+                    <td>${course.name}</td>
+                    <td>${course.code}</td>
+                    <td>${course.credits}</td>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>
